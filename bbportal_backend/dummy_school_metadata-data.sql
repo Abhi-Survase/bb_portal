@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 9.3.0, for Win64 (x86_64)
+-- MySQL dump 10.13  Distrib 9.7.4, for Win64 (x86_64)
 --
 -- Host: localhost    Database: school_metadata
 -- ------------------------------------------------------
--- Server version	9.3.0
+-- Server version	9.7.4
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -45,7 +45,7 @@ CREATE TABLE `events` (
   KEY `idx_event_date` (`event_date`),
   KEY `fk_events_users` (`created_by`),
   CONSTRAINT `fk_events_users` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -54,7 +54,7 @@ CREATE TABLE `events` (
 
 LOCK TABLES `events` WRITE;
 /*!40000 ALTER TABLE `events` DISABLE KEYS */;
-INSERT INTO `events` VALUES (1,'Birthday','Happy','2025-06-18',NULL,1,'bg-red-500',NULL,'2026-07-24 21:11:01','2026-07-24 21:11:01'),(2,'Scooby','Dooby','2026-06-18',NULL,1,'bg-red-500',NULL,'2026-07-24 21:20:29','2026-07-24 21:20:29');
+INSERT INTO `events` VALUES (1,'Birthday','Happy','2025-06-18',NULL,1,'bg-red-500',NULL,'2026-07-24 21:11:01','2026-07-24 21:11:01'),(2,'Scooby','Dooby','2026-06-18',NULL,1,'bg-red-500',NULL,'2026-07-24 21:20:29','2026-07-24 21:20:29'),(3,'Scooby','Dooby','2026-06-18',NULL,1,'bg-red-500',1,'2026-12-17 13:56:35','2026-12-17 13:56:35'),(4,'Birthday','Happends','2026-12-17',NULL,1,'bg-blue-500',1,'2026-12-17 14:04:00','2026-12-17 14:04:00');
 /*!40000 ALTER TABLE `events` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -242,7 +242,7 @@ CREATE TABLE `support_staff` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `employee_no` (`employee_no`),
   KEY `idx_support_staff_status` (`employee_no`,`status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -251,6 +251,7 @@ CREATE TABLE `support_staff` (
 
 LOCK TABLES `support_staff` WRITE;
 /*!40000 ALTER TABLE `support_staff` DISABLE KEYS */;
+INSERT INTO `support_staff` VALUES (1,'S00001','Rasika','WhoKnows','Mavsi','F','1984-10-19',NULL,'2023-05-15',NULL,'ACTIVE','2026-12-17 16:35:17','2026-12-17 16:35:17');
 /*!40000 ALTER TABLE `support_staff` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -271,7 +272,7 @@ CREATE TABLE `support_staff_contact_info` (
   UNIQUE KEY `support_staff_id` (`support_staff_id`),
   KEY `idx_support_staff_contact` (`contact_number`),
   CONSTRAINT `support_staff_contact_info_ibfk_1` FOREIGN KEY (`support_staff_id`) REFERENCES `support_staff` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -280,6 +281,7 @@ CREATE TABLE `support_staff_contact_info` (
 
 LOCK TABLES `support_staff_contact_info` WRITE;
 /*!40000 ALTER TABLE `support_staff_contact_info` DISABLE KEYS */;
+INSERT INTO `support_staff_contact_info` VALUES (1,1,'9191919189',NULL,'Somewhere, Some sector, Ghansoli, Navi Mumbai');
 /*!40000 ALTER TABLE `support_staff_contact_info` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -390,7 +392,7 @@ CREATE TABLE `user_details` (
   PRIMARY KEY (`id`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `user_details_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -399,6 +401,7 @@ CREATE TABLE `user_details` (
 
 LOCK TABLES `user_details` WRITE;
 /*!40000 ALTER TABLE `user_details` DISABLE KEYS */;
+INSERT INTO `user_details` VALUES (1,1,'Bhakti','Dinesh','Patil','F',NULL,'2026-12-17 16:23:58','2026-12-17 16:23:58',NULL);
 /*!40000 ALTER TABLE `user_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -411,7 +414,7 @@ DROP TABLE IF EXISTS `users`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `users` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `access_level` enum('1','2','3') NOT NULL DEFAULT '3',
+  `access_level` enum('admin','staff','view') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'view',
   `email_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `password` varchar(255) DEFAULT NULL,
   `CREATED_AT` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
@@ -428,7 +431,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'1','admin@email.com','$2b$10$H.hx3wGka.RnQaSeZ0raMuwYMd.TxpjxQ0xEfwrW3ZWSUtQ.MeIEG','2026-04-17 19:30:27','2026-04-17 19:31:23',0);
+INSERT INTO `users` VALUES (1,'admin','admin@email.com','$2b$10$H.hx3wGka.RnQaSeZ0raMuwYMd.TxpjxQ0xEfwrW3ZWSUtQ.MeIEG','2026-04-17 19:30:27','2026-04-17 19:31:23',0);
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -441,4 +444,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-10-03  2:43:37
+-- Dump completed on 2026-12-17 22:25:54

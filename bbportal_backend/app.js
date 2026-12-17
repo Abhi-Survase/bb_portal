@@ -9,6 +9,7 @@ import authenticateToken from "./utils/authenticateToken.js";
 import userRoutes from "./routes/userRoutes.js";
 import teacherRoutes from "./routes/teacherRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
+import staffRoutes from "./routes/staffRoutes.js";
 
 const app = express();
 
@@ -36,6 +37,8 @@ app.use("/calendar", authenticateToken, eventRoutes);
 app.use("/student", authenticateToken, studentRoutes);
 
 app.use("/user", authenticateToken, userRoutes);
+
+app.use("/staff", authenticateToken, staffRoutes);
 
 app.use("/teacher", authenticateToken, teacherRoutes);
 

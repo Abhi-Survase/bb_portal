@@ -164,7 +164,7 @@ function Dashboard() {
                 {dashboardSummary.totalStudentCount[0].total_count === -1 ? (
                   <Spinner className="!mt-3 size-5" />
                 ) : (
-                  dashboardSummary.totalStudentCount[0].total_count
+                  dashboardSummary.totalStudentCount[0].student_count
                 )}
               </CardTitle>
               <CardAction>
