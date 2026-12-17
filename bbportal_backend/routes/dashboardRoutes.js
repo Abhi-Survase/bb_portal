@@ -54,16 +54,20 @@ router.get("/student-summary", async (req, res) => {
       "SELECT count(*) as users_count FROM school_metadata.users WHERE is_deleted = 0";
     const teachersCountQuery =
       "SELECT count(*) as teachers_count FROM school_metadata.teachers WHERE is_teaching = 1";
+    const staffCountQuery =
+      "SELECT count(*) as staff_count FROM school_metadata.support_staff WHERE status='ACTIVE';";
     const [
       newAdmissionCountResult,
       totalStudentCountResult,
       usersCountResult,
       teachersCountResult,
+      staffCountResult,
     ] = await Promise.all([
       student_metadata_db.query(newAdmissionCountQuery),
       student_metadata_db.query(totalStudentCountQuery),
       student_metadata_db.query(usersCountQuery),
       student_metadata_db.query(teachersCountQuery),
+      student_metadata_db.query(staffCountQuery),
     ]);
     logger.info(
       "dashboard/summary | Response | totalStudentCountResult =>" +
@@ -81,12 +85,17 @@ router.get("/student-summary", async (req, res) => {
       "dashboard/summary | Response | teachersCountResult =>" +
         JSON.stringify(teachersCountResult[0]),
     );
+    logger.info(
+      "dashboard/summary | Response | staffCountResult =>" +
+        JSON.stringify(staffCountResult[0]),
+    );
     return res.status(200).json({
       data: {
         newAdmissionCount: newAdmissionCountResult[0],
         totalStudentCount: totalStudentCountResult[0],
         teachersCount: teachersCountResult[0],
         usersCount: usersCountResult[0],
+        staffCount: staffCountResult[0],
       },
     });
   } catch (err) {

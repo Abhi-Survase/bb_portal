@@ -82,6 +82,7 @@ function Dashboard() {
     totalStudentCount: [{ total_count: -1 }],
     teachersCount: [{ teachers_count: -1 }],
     usersCount: [{ users_count: -1 }],
+    staffCount: [{ staff_count: -1 }],
   });
   const navigateTo = useNavigate();
   useEffect(() => {
@@ -266,7 +267,7 @@ function Dashboard() {
               <CardAction>
                 <Link
                   to={`/${import.meta.env.VITE_ADMIN_URL}/${
-                    import.meta.env.VITE_USERS_URL
+                    import.meta.env.VITE_SUPPORTSTAFF_URL
                   }`}
                 >
                   <Badge
