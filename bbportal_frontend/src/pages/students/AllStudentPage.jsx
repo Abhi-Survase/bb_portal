@@ -148,14 +148,15 @@ function AllStudentPage() {
             return (
               <Card key={data.id} className="p-3 !gap-1 transition">
                 <CardHeader className="pb-1">
-                  <Avatar className="h-[90px] w-[90px] rounded-lg">
+                  <Avatar className="h-[90px] w-[90px] rounded-full">
                     <AvatarImage
                       src={data.photo_url}
+                      // src="./m_icon.png"
                       alt={`${data.first_name} ${data.last_name} Photo`}
                       className="rounded-lg object-cover"
                     />
                     <AvatarFallback
-                      className={`${colors.bg} ${colors.text} rounded-lg text-lg font-semibold`}
+                      className={`${colors.bg} ${colors.text} rounded-full text-lg font-semibold`}
                     >
                       {initials}
                     </AvatarFallback>

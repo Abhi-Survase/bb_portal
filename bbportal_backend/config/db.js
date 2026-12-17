@@ -10,6 +10,8 @@ export const student_metadata_db = mysql.createPool({
   password: process.env.MYSQL_PASSWORD,
   database: process.env.MYSQL_SCHEMA,
   port: process.env.MYSQL_PORT,
+  // allowPublicKeyRetrieval: true,
+  ssl: { rejectUnauthorized: false },
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 5,

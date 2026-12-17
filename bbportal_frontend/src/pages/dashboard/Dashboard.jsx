@@ -248,7 +248,7 @@ function Dashboard() {
               </CardAction>
             </CardHeader>
             <CardFooter className="flex-col items-start gap-1.5 text-sm">
-              <div className="text-muted-foreground">Teachers</div>
+              <div className="text-muted-foreground">Total Teachers</div>
             </CardFooter>
           </Card>
           <Card className="@container/card">
@@ -279,7 +279,7 @@ function Dashboard() {
               </CardAction>
             </CardHeader>
             <CardFooter className="flex-col items-start gap-1.5 text-sm">
-              <div className="text-muted-foreground">Support Staff</div>
+              <div className="text-muted-foreground">Total Support Staff</div>
             </CardFooter>
           </Card>
         </div>
